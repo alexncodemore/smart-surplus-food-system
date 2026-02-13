@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Dashboard - Smart Surplus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2196F3;
+            --accent-color: #FF9800;
+            --danger-color: #f44336;
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --success-color: #4CAF50;
+            --warning-color: #ff9800;
+            --info-color: #2196F3;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .dashboard-container {
+            padding: 2rem 5%;
+        }
+
+        .welcome-section {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--dark-color);
+            font-size: 1rem;
+        }
+
+        .add-food-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .section-title i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .food-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .food-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f3f3f3, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .food-details {
+            padding: 1.5rem;
+        }
+
+        .food-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .food-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .food-status {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-available {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-claimed {
+            background: rgba(33, 150, 243, 0.1);
+            color: var(--info-color);
+        }
+
+        .status-expired {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--danger-color);
+        }
+
+        .food-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .user-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i>🍽️</i>
+            <span>SmartSurplus</span>
+        </div>
+        <div class="user-info">
+            <span class="user-name" id="userName">Welcome, Hotel</span>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="welcome-section">
+            <h1>Hotel Dashboard</h1>
+            <p>Manage your food donations and track your contributions to reducing food waste.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🍲</div>
+                <div class="stat-number" id="totalPosts">0</div>
+                <div class="stat-label">Total Food Posts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-number" id="activePosts">0</div>
+                <div class="stat-label">Active Posts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-number" id="claimedPosts">0</div>
+                <div class="stat-label">Claimed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-number" id="totalMeals">0</div>
+                <div class="stat-label">Meals Donated</div>
+            </div>
+        </div>
+
+        <div class="add-food-section">
+            <div class="section-title">
+                <i>➕</i>
+                <h2>Add New Food Post</h2>
+            </div>
+            
+            <form id="addFoodForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="foodName">Food Name</label>
+                        <input type="text" id="foodName" placeholder="e.g., Vegetable Biryani" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="text" id="quantity" placeholder="e.g., 5 kg, 10 plates" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="foodCategory">Category</label>
+                        <select id="foodCategory" required>
+                            <option value="">Select category</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="non-vegetarian">Non-Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="dessert">Dessert</option>
+                            <option value="beverages">Beverages</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expiryTime">Expiry Time</label>
+                        <input type="datetime-local" id="expiryTime" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3" placeholder="Describe the food, ingredients, packaging, etc." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="foodImage">Food Image</label>
+                    <input type="file" id="foodImage" accept="image/*">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Post Food</button>
+            </form>
+        </div>
+
+        <div class="section-title">
+            <i>📋</i>
+            <h2>Your Food Posts</h2>
+        </div>
+        
+        <div id="foodPostsContainer" class="food-posts-grid">
+            <!-- Food posts will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db, storage } from './firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { 
+            collection, 
+            query, 
+            where, 
+            getDocs, 
+            addDoc, 
+            updateDoc, 
+            doc, 
+            getDoc,
+            orderBy,
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { 
+            ref, 
+            uploadBytes, 
+            getDownloadURL 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+        // Check authentication
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Get user data
+            const userDoc = await getDoc(doc(db, 'users', user.uid));
+            if (userDoc.exists() && userDoc.data().role === 'hotel') {
+                document.getElementById('userName').innerHTML = `Welcome, ${userDoc.data().name}`;
+                loadHotelPosts(user.uid);
+                loadStats(user.uid);
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Add food post
+        document.getElementById('addFoodForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const user = auth.currentUser;
+            if (!user) return;
+            
+            try {
+                let imageURL = '';
+                
+                // Upload image if selected
+                const imageFile = document.getElementById('foodImage').files[0];
+                if (imageFile) {
+                    const storageRef = ref(storage, `food-images/${user.uid}/${Date.now()}_${imageFile.name}`);
+                    const uploadResult = await uploadBytes(storageRef, imageFile);
+                    imageURL = await getDownloadURL(uploadResult.ref);
+                }
+                
+                // Create food post in Firestore
+                const postData = {
+                    hotelId: user.uid,
+                    foodName: document.getElementById('foodName').value,
+                    quantity: document.getElementById('quantity').value,
+                    category: document.getElementById('foodCategory').value,
+                    description: document.getElementById('description').value,
+                    expiryTime: document.getElementById('expiryTime').value,
+                    imageURL: imageURL,
+                    status: 'available',
+                    createdAt: new Date().toISOString(),
+                    claimedBy: null,
+                    claimTime: null
+                };
+                
+                await addDoc(collection(db, 'foodPosts'), postData);
+                
+                alert('Food post created successfully!');
+                document.getElementById('addFoodForm').reset();
+                loadHotelPosts(user.uid);
+                loadStats(user.uid);
+                
+            } catch (error) {
+                console.error('Error adding food post:', error);
+                alert('Error creating post: ' + error.message);
+            }
+        });
+
+        // Load hotel's food posts
+        async function loadHotelPosts(hotelId) {
+            const q = query(
+                collection(db, 'foodPosts'), 
+                where('hotelId', '==', hotelId),
+                orderBy('createdAt', 'desc')
+            );
+            
+            const querySnapshot = await getDocs(q);
+            const container = document.getElementById('foodPostsContainer');
+            container.innerHTML = '';
+            
+            querySnapshot.forEach((doc) => {
+                const post = doc.data();
+                const postId = doc.id;
+                container.appendChild(createFoodCard(post, postId));
+            });
+        }
+
+        // Create food card element
+        function createFoodCard(post, postId) {
+            const card = document.createElement('div');
+            card.className = 'food-card';
+            
+            const expiryDate = new Date(post.expiryTime);
+            const now = new Date();
+            const isExpired = expiryDate < now;
+            
+            // Update status if expired
+            if (post.status === 'available' && isExpired) {
+                post.status = 'expired';
+                updateDoc(doc(db, 'foodPosts', postId), { status: 'expired' });
+            }
+            
+            let statusClass = 'status-available';
+            let statusText = 'Available';
+            
+            if (post.status === 'claimed') {
+                statusClass = 'status-claimed';
+                statusText = 'Claimed';
+            } else if (post.status === 'expired') {
+                statusClass = 'status-expired';
+                statusText = 'Expired';
+            }
+            
+            card.innerHTML = `
+                <div class="food-image">
+                    ${post.imageURL ? `<img src="${post.imageURL}" alt="${post.foodName}" style="width:100%; height:100%; object-fit:cover;">` : '🍲 No Image'}
+                </div>
+                <div class="food-details">
+                    <div class="food-name">${post.foodName}</div>
+                    <div class="food-meta">
+                        <span>📦 ${post.quantity}</span>
+                        <span>⏰ ${new Date(post.expiryTime).toLocaleString()}</span>
+                    </div>
+                    <div>
+                        <span class="food-status ${statusClass}">${statusText}</span>
+                    </div>
+                    <p style="margin-top:1rem; color:#666;">${post.description}</p>
+                    ${post.claimedBy ? `
+                        <div style="margin-top:1rem; padding:1rem; background:#f8f9fa; border-radius:8px;">
+                            <strong>Claimed by:</strong> ${post.claimedBy}
+                            <br>
+                            <strong>Claim time:</strong> ${new Date(post.claimTime).toLocaleString()}
+                        </div>
+                    ` : ''}
+                    <div class="food-actions">
+                        ${post.status === 'available' && !isExpired ? `
+                            <button class="btn btn-secondary" onclick="markAsCollected('${postId}')">✓ Mark as Collected</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Load statistics
+        async function loadStats(hotelId) {
+            const q = query(collection(db, 'foodPosts'), where('hotelId', '==', hotelId));
+            const querySnapshot = await getDocs(q);
+            
+            let total = 0;
+            let active = 0;
+            let claimed = 0;
+            let meals = 0;
+            
+            querySnapshot.forEach((doc) => {
+                const post = doc.data();
+                total++;
+                
+                if (post.status === 'available') {
+                    active++;
+                } else if (post.status === 'claimed') {
+                    claimed++;
+                    // Estimate meals (simple calculation)
+                    const quantity = parseInt(post.quantity) || 1;
+                    meals += quantity;
+                }
+            });
+            
+            document.getElementById('totalPosts').textContent = total;
+            document.getElementById('activePosts').textContent = active;
+            document.getElementById('claimedPosts').textContent = claimed;
+            document.getElementById('totalMeals').textContent = meals;
+        }
+
+        window.logout = function() {
+            auth.signOut();
+            window.location.href = 'login.html';
+        };
+
+        window.markAsCollected = async function(postId) {
+            try {
+                await updateDoc(doc(db, 'foodPosts', postId), {
+                    status: 'claimed',
+                    claimedBy: auth.currentUser.uid,
+                    claimTime: new Date().toISOString()
+                });
+                
+                alert('Food marked as collected!');
+                loadHotelPosts(auth.currentUser.uid);
+                loadStats(auth.currentUser.uid);
+            } catch (error) {
+                console.error('Error updating post:', error);
+                alert('Error: ' + error.message);
+            }
+        };
+    </script>
+</body>
+</html>
